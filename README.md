@@ -11,6 +11,8 @@ of the format, the codecs between them, bundle tooling, and conformance data.
 
 ## Start here
 
+**Build a space with an AI agent.** Copy the [Space Builder prompt](format/v2/space-builder-prompt.txt) into your agent and describe what you want to use the space for. An agent that can create files can give you a ZIP to import into Anytype.
+
 **You have an export and want to read it.** →
 **[format/v2/READING.md](format/v2/READING.md)** — nine steps from a directory
 of JSON to titles, property values, links and page text, needing no Anytype
