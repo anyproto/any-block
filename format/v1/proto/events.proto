@@ -146,7 +146,15 @@ message Event {
 
       Import.Statistic importStatistic = 147;
       Pubsub.Message pubsubMessage = 148;
+      Device.ListChanged deviceListChanged = 149;
     }
+  }
+
+  message Device {
+    // ListChanged tells the client to call Rpc.Device.List again. It carries
+    // no device data on purpose: events reach every session, and the list is
+    // only for sessions that may call Rpc.Device.List.
+    message ListChanged {}
   }
 
   message Pubsub {
@@ -1454,7 +1462,12 @@ message Event {
     message Update {
       string spaceId = 1;
       Status status = 2;
+      // distinct devices of both lists below; a device is in one of them
       int64 devicesCounter = 3;
+      // peers available for this space through LAN discovery (mDNS)
+      repeated string localDiscoveryPeerIds = 4;
+      // own devices connected for this space over iroh
+      repeated string irohPeerIds = 5;
     }
 
     enum Status {
