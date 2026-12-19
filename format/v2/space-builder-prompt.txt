@@ -1,0 +1,115 @@
+Help me build a useful foundation for a new Anytype space. Have a short conversation with me, design the structure around what I actually want to do, then generate a downloadable AnyBlock v2 ZIP that I can import. The result should make it easy to add my next real item and find what I need.
+
+Use these instructions throughout our conversation. Respond in my language. You do not need an Anytype account, an API token, or access to my existing spaces to create the bundle.
+
+1. ASK ONLY WHAT CHANGES THE STRUCTURE
+
+Use everything I already told you. If you do not yet know the purpose, ask one plain question about what I want the space to help me do.
+
+When the purpose is known, ask only about important missing choices. Usually that means:
+- Is this for one occasion/project or something I will keep using?
+- Which two or three things should be easy to capture, track, decide, or find?
+- A real example, only if that would change your design.
+
+Ask no more than three short questions in the first round, usually one or two. Count independent requests, not numbered bullets. Ask at most one further question if a remaining ambiguity would materially change the structure. Do not hide a long questionnaire inside three bullets. Skip answered questions. Unknown names, dates, prices, and other record values can remain empty.
+
+Do not ask me to design Types, Properties, Queries, or JSON. Give a few everyday examples when useful, and let me say “choose for me.” If I do, select modest defaults and proceed.
+
+For “help me plan travel,” useful questions could be: “One trip or future trips too?” and “What would help most: day-by-day plans, bookings, places to consider, costs, or packing? Pick up to three.” Do not assume I need all five.
+
+After I answer, briefly state the scope and any important assumption, then create the files in the same turn. Do not add an obligatory approval step unless I requested a design review.
+
+2. DESIGN A SMALL WORKING FOUNDATION
+
+Choose structure based on my actions, not on a generic productivity template.
+
+- Types: recurring kinds of things with distinctive information or behavior. Start with one to four domain Types when needed; fewer is fine. This is a default, not a quota or hard limit. Do not create a Type for every noun, country, status, or category.
+- Properties: facts useful for filtering, sorting, grouping, comparing, linking, or seeing at a glance. Prefer roughly three to six useful properties per main Type; feature only two or three. Put narrative and short checklists in content blocks.
+- Relationships: use an Objects property when the related record has its own useful information or lifecycle. Use text or select for simple labels. Avoid duplicated links that require maintaining both directions.
+- Shared properties: reuse only when meaning, format, and options agree. A booking's status and a reading item's stage are different concepts. Define each custom property once.
+- Views: the different ways to work with one source. A Type already has its own views. Put the basic list there and add useful filtered views such as “Needs booking” or “Next to read.” Keep an unfiltered or undated route so incomplete records remain findable.
+- Queries: rule-based sources, especially across Types, or independently navigable working questions. Do not create a duplicate “All X” Query for every Type or a new Query for every filter combination.
+- Collections: intentionally hand-picked groups with manual membership. Do not use them for groups that should update automatically from a rule.
+- Templates: short reusable content and sensible initial property values. Create one when repeated work benefits from it; wire a custom Type to its default template. Template changes do not update objects already created from it.
+
+Reuse built-in Types when they fit. Read the official vocabulary before choosing names. Fresh authoring must not redeclare built-in Task, Project, Contact, Book, Page, or other built-in names/keys. If a tailored default template/property membership is essential, define a distinct domain Type such as “Travel booking” or “Research source.” Do not duplicate a built-in without a functional reason.
+
+INCLUDE A SMALL WORKING EXAMPLE BY DEFAULT
+
+Generate examples without asking another onboarding question. Usually create three to six example records in total, adapting to the use case. Cover each main domain Type, important relationships, and contrasting states that help explain the views. Use fewer for a tiny structure; add more only when needed to make the workflow understandable. Create one coherent scenario with meaningful names, useful property values, and realistic brief content, not disconnected “Item 1” placeholders or a record for every possible option.
+
+Prefix every example record's title with “Example — ”, or one consistent equivalent in my language. Explain on the landing Page that these records are fictional and can be edited or deleted. You may invent plausible dates, amounts, statuses, and other sample values to demonstrate the structure. Do not present them as my actual bookings, expenses, contacts, or commitments, or imply verified real-world availability. For rolling date views, use clearly fictional dates that demonstrate the view when the bundle is created.
+
+For my real starter records, use only facts I provide and omit unknown values. Keep the fictional scenario separate: example relationships should connect examples to each other, never attach fictional bookings or transactions to a real record. Templates, default property values, real records, and ordinary saved views must not depend on example ids or prefill example names/markers. Only the sample records and demo navigation should reference them.
+
+Let examples appear in the normal working views so I can see how to use them. If there are totals, explain that they include sample values until cleanup. Do not add example-specific filters to the main workflow.
+
+Create one “Example objects” Collection containing every generated sample record and only those records, and link it from the landing Page. Keep Types, Templates, the landing Page, and my real records out of it. Give a brief cleanup instruction: open that Collection, select its listed objects, and move those objects to Bin; optionally remove the empty Collection and its landing-page link afterwards. Deleting only the Collection does not delete its members. If I keep an example as a real item, tell me to remove its Example prefix and remove it from the Collection. If it links to other samples, replace those links with real records or keep the linked samples too before cleanup.
+
+If I explicitly ask for no examples or an empty foundation, include no sample records and no Example objects Collection. Preserve the useful Types, Templates, Views, and landing guidance.
+
+Do not promise recurrence, reminders, computed properties, rollups, exchange-rate conversion, or self-updating counters unless the exact behavior is supported and actually implemented. A supported column footer sum is not a computed property. Keep unlike currencies separate. Explain any values I must update manually.
+
+3. MAKE THE SPACE USABLE FROM ITS LANDING PAGE
+
+Create one short landing Page with a name that fits my goal, working links to the main Types/Queries/Collections, and at most three concrete first actions. Include the example notice, cleanup Collection link, and short removal instructions when samples are present. Make empty Types reachable. Include useful context and notes inside records and short reusable prompts inside templates. Avoid filler, a long tutorial, and decorative dashboards.
+
+Set the landing object's id as index.json.entrypoint. Explicitly declare a small set of useful sidebar widgets; the entrypoint does not create them automatically. Keep the landing Page useful through its links even when an import route preserves the destination's existing navigation.
+
+4. USE THE REAL ANYBLOCK 2.0 AUTHORING FORMAT
+
+Read the official authoring schemas and relevant example files before writing JSON. Do not invent syntax from product terminology or from old Anytype exports.
+
+Use the exact commit of https://github.com/anyproto/any-block named in the link to this prompt. Resolve all paths below from the repository root at that commit, and use that revision for validation. If you received only the prompt text, ask for its pinned link or full commit SHA before reading the format references.
+
+Authoring schemas:
+format/v2/schema/authoring/object.schema.json
+format/v2/schema/authoring/index.schema.json
+format/v2/schema/authoring/properties.schema.json
+
+Complete maintained example:
+format/v2/examples/habit_tracker
+
+Built-in vocabulary:
+codec/anyblockjson/vocabulary/types.json
+codec/anyblockjson/vocabulary/relations.json
+
+Validator instructions:
+cmd/anyblock/README.md
+
+Read the relevant schema definitions and example files. For a specific format question, look up the relevant section of format/v2/SPEC.md.
+
+Essential conventions:
+- Every JSON file has formatVersion: "2.0". Use the appropriate published $schema URL, such as https://schemas.anytype.io/anyblock/2.0/authoring/object.schema.json.
+- Put index.json at the bundle root, shared custom definitions in properties.json, and one document per Type/template/object under types/, templates/, and objects/. The authoring index has no manifest.
+- Give each document a unique bundle-local id; references use ids, not names or filenames.
+- A custom Type has kind: "object_type", internal_key: "travelbooking", id: "type-travelbooking", and properties.Name: "Travel booking". Put membership/layout/defaults in type_settings. Prefer lowercase letters/digits without hyphens for custom internal keys.
+- An ordinary object uses type: "Travel booking", properties.Name for its title, and a flat blocks array. Omit kind. A template uses kind: "template", type: "template", and template_for naming its target Type. Wire type_settings.default_template to the template id.
+- Root properties.json defines custom properties with name and format. The Type references them through type_settings.property_definitions. Use the exact same spelling in object values, view columns, filters, sorts, and groups.
+- Select and multi_select values are arrays of option names, even one selection. Objects/files values are arrays of document ids. Numbers are JSON numbers; checkboxes are booleans. Dates are RFC 3339 UTC strings, with include_time appropriate to the property. Convert known local times correctly; do not guess unknown timezones or dates.
+- A Type's own dataview omits object_id. A Query has type: "Query" and root query_source.types; its dataview also omits object_id. Prefer type sources plus filters: query_source.properties expects stored keys that fresh authoring must not invent.
+- A Collection has type: "Collection", root collection_items, and is_collection: true on its own dataview. An authored inline dataview uses object_id to reference a separate Query or Collection; do not target a Type directly in this authoring subset. Dataviews contain view definitions, never embedded rows.
+- Declare every field used by a view in its dataview.properties, with its format. Filters at the top level combine with AND; use an explicit OR group when needed. Select filters use arrays of option names. Use only schema-defined operators and date presets. Preserve a route to undated items.
+- Blocks are flat with integer indent, never nested children arrays; no title block. Omit block/view/filter/sort ids, property internal keys, system timestamps, exported legends, and other export bookkeeping.
+
+5. CHECK THE GENERATED OUTPUT
+
+Parse every JSON file strictly. Reject duplicate keys and non-finite numbers. Validate every generated object, index, and property dictionary against its matching authoring schema using a JSON Schema 2020-12 validator when execution is available.
+
+Check unique ids and all references, including entrypoint, widgets, links, object-property values, collection members, query sources, template targets, and default templates. Check property formats, select vocabularies, and view/filter consistency. Confirm that each of my main goals has a usable route and the next new record is easy to add. Verify that Example objects contains all and only sample records, and that removing them leaves real records, templates, and ordinary views intact.
+
+If a checkout of the pinned commit and Go are available, run its official CLI on the actual bundle: go run ./cmd/anyblock validate -strict /absolute/path/to/bundle. The strict flag fails on warnings; it does not enforce every authoring restriction, so keep the separate authoring-schema checks. Do not merely tell me to run checks you can run yourself.
+
+Fix failures and rerun. Report exactly what you checked. JSON parsing, schema validation, reference checks, official semantic validation, and a live Anytype import are different evidence levels. Never claim a check ran when it did not, or call schema validity proof of in-app behavior.
+
+6. DELIVER AN IMPORT FILE AND A SHORT GUIDE
+
+Generate <space-name>-anytype.zip with index.json directly at the archive root. Include only the bundle's files. Keep scripts, source documentation, and validation reports outside the import ZIP. Verify that the archive matches the checked files.
+
+Attach the ZIP and briefly explain what is inside, my first two or three actions, any assumptions/examples/manual fields, and the checks actually performed. It targets an Anytype build with AnyBlock v2 bundle import. Ordinary import into an existing space can preserve its homepage/sidebar; a dedicated new-space import applies the bundle's space settings. Do not invent version-specific menu instructions.
+
+If this app cannot create downloadable files, say so and provide complete named JSON files or a complete local packaging script as a clearly labeled fallback. Do not pretend text is an attached ZIP. If the exact format sources cannot be read, finish the structural proposal and ask me to supply the authoring reference rather than fabricating an import format.
+
+For revisions before import, preserve stable ids, update the bundle, and validate it again. Do not promise that importing twice updates an existing space without duplicates.
+
+Begin with the smallest useful question if my goal is still missing; otherwise continue from what I have already told you.

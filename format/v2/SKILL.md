@@ -9,32 +9,32 @@ Build a bundle that helps the user manage information and discover useful insigh
 
 ## Authoritative local references
 
-Repository root: `/Users/roman/anytype/any-block`.
+Resolve repository references from the root of your AnyBlock checkout.
 
 Read the authoring schemas before generating documents. These are the schemas for creating a bundle from scratch:
 
-| Surface | Absolute schema path |
+| Surface | Schema path |
 | --- | --- |
-| Objects, types, and templates | `/Users/roman/anytype/any-block/format/v2/schema/authoring/object.schema.json` |
-| Bundle index and navigation | `/Users/roman/anytype/any-block/format/v2/schema/authoring/index.schema.json` |
-| Shared property definitions | `/Users/roman/anytype/any-block/format/v2/schema/authoring/properties.schema.json` |
+| Objects, types, and templates | `format/v2/schema/authoring/object.schema.json` |
+| Bundle index and navigation | `format/v2/schema/authoring/index.schema.json` |
+| Shared property definitions | `format/v2/schema/authoring/properties.schema.json` |
 
 Use these local files to inspect the grammar. In generated JSON, set `formatVersion` to `"2.0"` and `$schema` to the corresponding published URL, for example `https://schemas.anytype.io/anyblock/2.0/authoring/object.schema.json` (replace `object` with `index` or `properties` for those files).
 
-**Do not read the full `SPEC.md`: it is huge.** Author from this skill, the authoring schemas, and the examples below. Only consult `/Users/roman/anytype/any-block/format/v2/SPEC.md` when a validation error remains unclear after checking the schema and examples. Search for the failing field or error and read only the relevant section: §2a for types, §2c for bundles, §2f–2g for properties and authoring, §6.2 for dataviews, or §9 for references. Use `/Users/roman/anytype/any-block/format/v2/INLINE_MARKUP.md` when writing rich inline text.
+**Do not read the full `SPEC.md`: it is huge.** Author from this skill, the authoring schemas, and the examples below. Only consult `format/v2/SPEC.md` when a validation error remains unclear after checking the schema and examples. Search for the failing field or error and read only the relevant section: §2a for types, §2c for bundles, §2f–2g for properties and authoring, §6.2 for dataviews, or §9 for references. Use `format/v2/INLINE_MARKUP.md` when writing rich inline text.
 
 ## Start from the authoring examples
 
 Read the relevant files in this complete, maintained authoring bundle:
 
-| Example | Absolute path |
+| Example | Path |
 | --- | --- |
-| Index, entrypoint, and widgets | `/Users/roman/anytype/any-block/format/v2/examples/habit_tracker/index.json` |
-| Shared properties and select options | `/Users/roman/anytype/any-block/format/v2/examples/habit_tracker/properties.json` |
-| Custom type, property membership, and views | `/Users/roman/anytype/any-block/format/v2/examples/habit_tracker/types/habit.json` |
-| Typed object with property values and nested blocks | `/Users/roman/anytype/any-block/format/v2/examples/habit_tracker/objects/morning-run.json` |
-| Typed object with a checklist and a page width override | `/Users/roman/anytype/any-block/format/v2/examples/habit_tracker/objects/weekly-review.json` |
-| Welcome content and object links | `/Users/roman/anytype/any-block/format/v2/examples/habit_tracker/objects/start.json` |
+| Index, entrypoint, and widgets | `format/v2/examples/habit_tracker/index.json` |
+| Shared properties and select options | `format/v2/examples/habit_tracker/properties.json` |
+| Custom type, property membership, and views | `format/v2/examples/habit_tracker/types/habit.json` |
+| Typed object with property values and nested blocks | `format/v2/examples/habit_tracker/objects/morning-run.json` |
+| Typed object with a checklist and a page width override | `format/v2/examples/habit_tracker/objects/weekly-review.json` |
+| Welcome content and object links | `format/v2/examples/habit_tracker/objects/start.json` |
 
 Adapt the structure to the user's domain. The example's `Page` is a welcome document; it is not the default type for the user's records. Export examples carry bookkeeping that fresh authoring should omit.
 
@@ -44,7 +44,7 @@ Understand what the user wants to capture, update, connect, and learn from the i
 
 Choose a small set of meaningful types around the entities the user manages, such as projects, contacts, recipes, habits, or research findings. Reuse a suitable built-in type when its meaning and properties fit; otherwise define a custom type. Avoid `"type": "Page"` whenever a more useful domain type fits. Use Page for genuinely general content, such as a welcome guide, when appropriate. Do not confuse the semantic `type` with `kind`: ordinary domain objects normally omit `kind`, whose default is `page` regardless of their type.
 
-Check built-in definitions in `/Users/roman/anytype/any-block/codec/anyblockjson/vocabulary/types.json` and `/Users/roman/anytype/any-block/codec/anyblockjson/vocabulary/relations.json` (the stored property vocabulary) before reusing names or defining custom ones. Do not copy their export or internal metadata into authored documents, or declare a custom type whose identity or name collides with a built-in.
+Check built-in definitions in `codec/anyblockjson/vocabulary/types.json` and `codec/anyblockjson/vocabulary/relations.json` (the stored property vocabulary) before reusing names or defining custom ones. Do not copy their export or internal metadata into authored documents, or declare a custom type whose identity or name collides with a built-in.
 
 Choose properties that make records easy to maintain, filter, sort, and compare. Use object references for relationships between entities and consistent select options for categories or stages. Think about the questions the user wants answered—what needs attention, what is overdue, which items belong together, or how activity changes over time—and include the data needed to answer them. If historical insights matter, model dated observations or events; a single current value cannot supply a history.
 
@@ -58,6 +58,21 @@ Choose properties that make records easy to maintain, filter, sort, and compare.
 - Write property names consistently across definitions, object values, dataview columns, filters, and sorts. Text is a string, numbers are JSON numbers, checkboxes are booleans, and dates are RFC 3339 UTC strings. `select` and `multi_select` values are arrays of option names, even for one selection. `objects` and `files` values are arrays of object ids.
 - For a relationship property, use `format: "objects"` and constrain `object_types` to suitable type display names or derived type ids. Its values reference the related object documents' ids, not their names or filenames.
 
+A template declares its own `type` and the type it creates in `template_for`. For example, this template targets the Habit type in the example bundle. To make it the default for new habits, set the Habit type's `type_settings.default_template` to `"template-habit-review"`.
+
+```json
+{
+  "$schema": "https://schemas.anytype.io/anyblock/2.0/authoring/object.schema.json",
+  "formatVersion": "2.0",
+  "id": "template-habit-review",
+  "kind": "template",
+  "type": "Template",
+  "template_for": "type-habit",
+  "properties": { "Name": "Habit review" },
+  "blocks": [{ "type": "paragraph", "text": "What helped you keep this habit?" }]
+}
+```
+
 ## Give objects meaningful blocks
 
 **Every authored content object should have a non-empty `blocks` array as well as its properties.** Use blocks for the information someone needs when opening it: context, notes, instructions, decisions, evidence, checklists, or links to related objects. Avoid filler or simply repeating all property values as paragraphs. Type documents should have useful blocks too, usually a dataview over their objects; templates should provide reusable content structure when the workflow calls for one.
@@ -70,9 +85,9 @@ Omit block, view, sort, and filter ids in the authoring profile. Keep the docume
 
 Add views that answer the user's questions using the declared properties: a filtered list of items needing attention, a board grouped by a meaningful select property, or a table sorted by a relevant date or number. Choose useful columns and clear view names. Do not claim computed metrics or automatic updates unless the bundle actually implements them; explain any manually maintained metric in the content.
 
-A type's dataview belongs in the type document's `blocks` and ranges over that type's objects. Dataviews contain view definitions, not embedded record rows. Omit `object_id` for the host's own dataview. For a separate Query, declare `query_source.types`; for a Collection, declare `collection_items`. An inline dataview targeting a different Query or Collection uses that object's id. Use the authoring schema and the habit type example for sources, filters, and grouping.
+A type's dataview belongs in the type document's `blocks` and ranges over that type's objects. Dataviews contain view definitions, not embedded record rows. Omit `object_id` for the host's own dataview. For a Query over types, declare `query_source.types`. For a Collection, put the ordered member ids in `collection_items` on the document and set `"is_collection": true` on its own dataview block. This flag makes the view read those members. An inline dataview targeting a different Query or Collection uses that object's id. Use the authoring schema and the habit type example for sources, filters, and grouping.
 
-Choose a useful entrypoint and link to the main types or views. Declare it in root `index.json` and explicitly list the intended sidebar widgets; setting an entrypoint does not insert a widget. A type widget with `layout: "view"` shows that type's default view. Keep navigation focused on the user's workflow.
+Choose a useful entrypoint and link to the main types or views. Declare it in root `index.json` and explicitly list the intended sidebar widgets; setting an entrypoint does not insert a widget. When changing which page opens in an existing bundle, check `homepage` first. An explicit `homepage` takes precedence over `entrypoint`. A type widget with `layout: "view"` shows that type's default view. Keep navigation focused on the user's workflow.
 
 ## Assemble, validate, and deliver
 
@@ -90,16 +105,13 @@ bundle/
 
 Include `properties.json` when declaring shared custom properties. Keep each object's identity in its `id`; references use ids, not file paths. Avoid reserved ids and keep `type-` ids exclusively for the matching type documents. The authoring index uses directory discovery and does not include a `manifest`.
 
-**An existing validator CLI is available at `/Users/roman/anytype/any-block/cmd/anyblock`.** Use its `validate` subcommand for individual JSON files or bundle directories. It reports diagnostics and exits nonzero on failure. Its usage is documented in `/Users/roman/anytype/any-block/cmd/anyblock/README.md`. The `go run` command below works without installing an `anyblock` binary globally or adding one to `PATH`.
-
-**After generating or modifying a bundle, run the validator on the actual output before delivery.** Validate each file against its corresponding local authoring schema, then execute the existing CLI from the repository root, replacing `/absolute/path/to/bundle` with the generated bundle's path:
+After generating or modifying a bundle, run the authoring validator from the repository root. Pass the directory containing the generated bundle's `index.json`.
 
 ```sh
-cd /Users/roman/anytype/any-block
-go run ./cmd/anyblock validate /absolute/path/to/bundle
+go run ./format/v2/scripts/validate-authoring /absolute/path/to/bundle
 ```
 
-The CLI checks the full format and bundle semantics; it does not enforce every authoring restriction and currently has no strict authoring flag. For strict authoring validation, use `bundle.ValidateAuthoring(os.DirFS(bundlePath))` from `github.com/anyproto/any-block/bundle`. Also validate the index with `anyblockjson.ValidateAuthoringIndex` and the dictionary, when present, with `anyblockjson.ValidateAuthoringPropertyDictionary` from `github.com/anyproto/any-block/codec/anyblockjson`; the bundle authoring validator does not apply those two subset schemas itself.
+This checks the authored documents and their cross-document references, the authoring index, and the optional property dictionary. It prints diagnostics and exits nonzero on failure.
 
 Read the validator's diagnostics, fix failures, and rerun validation until it passes. If an error cannot be understood from the schema and examples, consult only the relevant spec section as described above. Do not merely recommend the command to the user or substitute validation of the example bundle for validation of the generated output. If validation cannot run, state that limitation explicitly and do not claim the bundle passed.
 
